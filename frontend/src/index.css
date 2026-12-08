@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-rgb: 229 233 240;
+  --surface-rgb: 236 239 244;
+  --sidebar-rgb: 236 239 244;
+  --text-rgb: 46 52 64;
+  --muted-rgb: 76 86 106;
+  --border-rgb: 216 222 233;
+  --primary-rgb: 163 190 140;
+  --primary-hover-rgb: 143 168 120;
+  --success-rgb: 143 168 120;
+  --warning-rgb: 208 135 112;
+  --danger-rgb: 191 97 106;
+  color-scheme: light;
+}
+
+.dark {
+  --bg-rgb: 46 52 64;
+  --surface-rgb: 59 66 82;
+  --sidebar-rgb: 46 52 64;
+  --text-rgb: 236 239 244;
+  --muted-rgb: 216 222 233;
+  --border-rgb: 67 76 94;
+  --primary-rgb: 163 190 140;
+  --primary-hover-rgb: 181 205 160;
+  --success-rgb: 163 190 140;
+  --warning-rgb: 235 203 139;
+  --danger-rgb: 191 97 106;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg text-text font-sans antialiased; }
+  :focus-visible { @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-bg; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .card { @apply rounded-lg border border-border bg-surface; }
+  .input-base { @apply block w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-60; }
+  .th { @apply px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-muted; }
+  .td { @apply px-4 py-3 text-sm text-text align-middle; }
+}

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Maven bootstrap for Linux/macOS: downloads Maven 3.9.9 on first run into .mvn/wrapper.
+MVN_VERSION=3.9.9
+BASE_DIR="$(cd "$(dirname "$0")" && pwd)"
+MVN_HOME="$BASE_DIR/.mvn/wrapper/apache-maven-$MVN_VERSION"
+if [ ! -x "$MVN_HOME/bin/mvn" ]; then
+  mkdir -p "$BASE_DIR/.mvn/wrapper"
+  URL="https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/$MVN_VERSION/apache-maven-$MVN_VERSION-bin.zip"
+  echo "Downloading Maven $MVN_VERSION ..."
+  curl -fsSL "$URL" -o "$BASE_DIR/.mvn/wrapper/maven.zip" && unzip -q -o "$BASE_DIR/.mvn/wrapper/maven.zip" -d "$BASE_DIR/.mvn/wrapper" && rm -f "$BASE_DIR/.mvn/wrapper/maven.zip"
+fi
+exec "$MVN_HOME/bin/mvn" "$@"

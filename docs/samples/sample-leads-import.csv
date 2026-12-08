@@ -1,0 +1,7 @@
+First Name,Last Name,Email,Phone,Company,Job Title,Source,Priority,Estimated Value,Notes
+Rahul,Sharma,rahul@example.com,+919876543210,Acme Technologies,Procurement Manager,WEBSITE,HIGH,75000,Requested a demo
+Priya,Menon,priya.menon@example.com,+919811122233,Zenith Retail,Operations Lead,REFERRAL,MEDIUM,32000,"Met at trade fair, wants pricing"
+Dev,Kulkarni,dev.kulkarni@example.com,+919900011122,Kulkarni Textiles,Owner,COLD_CALL,LOW,8000,
+Sara,Thomas,,+919845001122,Thomas & Co,Director,EMAIL,MEDIUM,15000,No email provided
+,Missing,missing.first@example.com,,,,WEBSITE,LOW,,This row fails: first name is blank
+Neha,Bose,not-an-email,,,,SOCIAL_MEDIA,LOW,,This row fails: invalid email
