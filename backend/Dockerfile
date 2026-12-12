@@ -3,6 +3,8 @@ FROM eclipse-temurin:21-jdk AS build
 
 WORKDIR /app
 
+RUN apt-get update && apt-get install -y unzip
+
 COPY mvnw .
 COPY .mvn .mvn
 COPY pom.xml .
@@ -17,7 +19,7 @@ RUN ./mvnw -B clean package -DskipTests
 FROM eclipse-temurin:21-jre
 
 WORKDIR /app
-RUN apt-get update && apt-get install -y unzip
+
 COPY --from=build /app/target/*.jar app.jar
 
 EXPOSE 8080
